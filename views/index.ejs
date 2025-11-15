@@ -1,0 +1,130 @@
+<%- include('header') %>
+
+    <div id="homeSection" class="section">
+        <h1>Welcome to BracketHub</h1>
+        <p>Your central hub for competitive gaming. Discover tournaments, track your progress, and connect with the community.</p>
+        <a href="#tournamentsSection" class="btn get-started">Get Started</a>
+        <a href="#tournamentsSection" class="btn view-tournaments">View Tournaments</a>
+    </div>
+
+    <div id="tournamentsSection" class="section">
+        <h1>Active & Upcoming Tournaments</h1>
+        <p>Browse and join active tournaments.</p>
+        <div class="filter-container">
+          <label for="platform-filter">Filter by platform:</label>
+          <select id="platform-filter">
+            <option value="All">All Platforms</option>
+            <option value="PC">PC</option>
+            <option value="Mobile">Mobile</option>
+          </select>
+        </div>
+        <div class="tournament-grid">
+            </div>
+    </div>
+
+    <div id="tournamentDetailView" class="section">
+        <a href="#tournamentsSection" class="btn back-btn">&larr; Back to Tournaments</a>
+        <h1>Apex Legends Global Series <span class="live-badge">LIVE</span></h1>
+        <div class="tournament-detail-layout">
+            <div class="stream-container">
+                <h3>Live Stream</h3>
+            </div>
+            <div class="bracket-container">
+                <h3>Bracket / Standings</h3>
+                <table class="standings-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Team Name</th>
+                            <th>Pts</th>
+                            <th>Kills</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Tsm</td>
+                            <td>102</td>
+                            <td>45</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>DarkZero</td>
+                            <td>98</td>
+                            <td>39</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Sentinels</td>
+                            <td>91</td>
+                            <td>41</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>NRG</td>
+                            <td>85</td>
+                            <td>33</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Moist Esports</td>
+                            <td>77</td>
+                            <td>30</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <% if (user && user.role === 'admin') { %>
+        <div id="adminPanelSection" class="section">
+        <div class="admin-layout">
+            <main class="admin-main-content">
+                <header class="admin-header">
+                    <p>Welcome back, Organizer!</p>
+                </header>
+
+                <div class="admin-stats-grid">
+                    <div class="stat-card">
+                        <h4>Active Tournaments</h4>
+                        <p class="stat-number">4</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Total Players</h4>
+                        <p class="stat-number">1,287</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Pending Registrations</h4>
+                        <p class="stat-number">32</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Live Streams</h4>
+                        <p class="stat-number">2</p>
+                    </div>
+                </div>
+
+                <div class="admin-table-container">
+                    <div class="table-header">
+                        <h2>Recent Tournaments</h2>
+                        <a href="#createTournamentModal" class="btn-create-new">Create New Tournament</a>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tournament Name</th>
+                                <th>Game</th>
+                                <th>Status</th>
+                                <th>Players</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+    <% } %>
+    <%- include('footer') %>
